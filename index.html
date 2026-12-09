@@ -12,7 +12,7 @@ h1{font-size:1.1rem;margin:10px 0 2px}#c{margin:0 0 6px;color:#ff4f9a;font-weigh
 <script>
 const K='pedro8',N=8,g=document.getElementById('g'),c=document.getElementById('c');
 let s=JSON.parse(localStorage.getItem(K)||'[]');
-function maj(){c.textContent='Avancement : '+s.reduce((a,v)=>a+(v||0),0)/2+' / '+N}
+function maj(){c.textContent='Avancement : '+String(s.reduce((a,v)=>a+(v||0),0)/2).replace('.',',')+' / '+N}
 for(let i=0;i<N;i++){const b=document.createElement('button');s[i]=+s[i]||0;b.className='o e'+s[i];
 b.onclick=()=>{s[i]=(s[i]+1)%3;b.className='o e'+s[i];localStorage.setItem(K,JSON.stringify(s));maj()};g.appendChild(b)}
 function taille(){const W=g.clientWidth-8,H=g.clientHeight-8;let best=0,bc=1;
